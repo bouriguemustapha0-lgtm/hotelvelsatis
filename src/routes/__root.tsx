@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -87,8 +88,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Hotel Velsatis — Beni Mellal" },
       { property: "og:description", content: "Boutique luxury hotel in Beni Mellal, Morocco." },
       { name: "twitter:description", content: "Boutique luxury hotel in Beni Mellal, Morocco." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1e933fe6-d281-4bc2-a5c9-c6d0914b1037/id-preview-09bd7a73--a85c4171-a160-4c50-af33-279af9280696.lovable.app-1782217265217.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1e933fe6-d281-4bc2-a5c9-c6d0914b1037/id-preview-09bd7a73--a85c4171-a160-4c50-af33-279af9280696.lovable.app-1782217265217.png" },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1e933fe6-d281-4bc2-a5c9-c6d0914b1037/id-preview-09bd7a73--a85c4171-a160-4c50-af33-279af9280696.lovable.app-1782217265217.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1e933fe6-d281-4bc2-a5c9-c6d0914b1037/id-preview-09bd7a73--a85c4171-a160-4c50-af33-279af9280696.lovable.app-1782217265217.png",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -114,6 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <SpeedInsights />
         <Scripts />
       </body>
     </html>
